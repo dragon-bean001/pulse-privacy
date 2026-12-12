@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse 脉冲 · 隐私政策 / Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 760px; margin: 0 auto; padding: 48px 22px 80px;
+    font: 16px/1.75 "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+    color: #1e2430; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) { body { color: #e7ecf3; background: #131820; } }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: #8791a2; font-size: 14px; margin-bottom: 28px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  h3 { font-size: 15px; margin: 20px 0 6px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { font-family: Consolas, monospace; font-size: 13px; background: rgba(128,145,162,.16); padding: 1px 5px; border-radius: 4px; }
+  .note { border-left: 3px solid #4fa8e0; padding: 10px 14px; margin: 18px 0; background: rgba(79,168,224,.08); }
+  hr { border: 0; border-top: 1px solid rgba(128,145,162,.3); margin: 48px 0; }
+  .en { font-size: 15px; }
+</style>
+</head>
+<body>
+
+<h1>Pulse 脉冲 · 隐私政策</h1>
+<div class="sub">最后更新：2026 年 12 月 12 日 · 适用版本 1.10 及以后</div>
+
+<div class="note">
+  一句话总结：<strong>Pulse 完全在本机运行，不联网、不收集、不上传任何数据。</strong>
+  它只是在设备插入时读一下设备的名称、电量和容量，然后弹出一个提示。
+</div>
+
+<h2>1. 我们不收集任何信息</h2>
+<p>Pulse 没有账号系统、没有服务器、没有遥测、没有崩溃上报、没有广告 SDK。
+应用不会向开发者或任何第三方发送任何数据。</p>
+<p>应用不请求网络权限，商店版本也不会发起任何联网请求。</p>
+
+<h2>2. 应用在本机读取什么</h2>
+<p>为了显示设备接入提示，Pulse 会读取以下信息，且<strong>仅在你的电脑内存中短暂使用、显示在弹窗上</strong>，不会保存、不会发送：</p>
+<ul>
+  <li>音频设备的名称、连接状态、形态（耳机/音箱）、蓝牙电量</li>
+  <li>游戏手柄的槽位、型号、电量</li>
+  <li>可移动存储的卷标、容量、剩余空间</li>
+  <li>通过 USB 调试连接的 Android 设备的型号（仅在你开启该功能时，通过本机的 adb 读取）</li>
+  <li>当前屏幕数量与分辨率（用于把弹窗放在正确的屏幕和位置）</li>
+  <li>是否处于全屏状态（用于「全屏时静默」）</li>
+</ul>
+
+<h2>3. 应用在本机保存什么</h2>
+<p>以下文件只保存在这台电脑上，位置因安装方式不同：</p>
+<ul>
+  <li><strong>商店版</strong>：应用包内的数据目录（<code>LocalState</code>），卸载应用时随包一起删除</li>
+  <li><strong>便携版</strong>：<code>%APPDATA%\Pulse</code>，可通过环境变量 <code>PULSE_DATA_DIR</code> 改到别处</li>
+</ul>
+<p>文件内容与用途：</p>
+<ul>
+  <li><code>config.json</code>：你的设置（弹窗位置、停留时长、各项开关、主题）</li>
+  <li><code>logs\</code>：本地运行日志，用于排查问题，自动保留 7 天</li>
+  <li><code>audio-prefs.json</code>：你手动纠正过的音频设备（让同一副耳机下次不再被自动接管）</li>
+  <li><code>crash-state.json</code>：连续崩溃计数（用于停止无意义的重启循环）</li>
+  <li><code>instance.json</code>：当前进程路径与版本（便携版自更新用）</li>
+  <li><code>system-hints.json</code>：仅便携版、且你主动开启「接管系统插入提示」时存在，记录系统提示音的原值，用于能一键恢复</li>
+</ul>
+<p>这些文件都不会离开你的电脑。日志里可能包含设备名称（例如「WH-1000XM4」），
+只有在你主动把日志发给开发者求助时才会外传——是否发送由你决定。</p>
+
+<h2>4. 系统设置</h2>
+<ul>
+  <li><strong>开机自启</strong>：便携版写入当前用户的启动项，商店版使用 Windows 的启动任务（StartupTask）。
+      两者都可以在应用内随时关闭。</li>
+  <li><strong>接管系统插入提示</strong>：仅便携版提供。开启后会临时修改当前用户的系统提示音设置，
+      关闭或卸载时会按原值恢复。商店版不提供该功能。</li>
+</ul>
+
+<h2>5. 儿童隐私</h2>
+<p>Pulse 不收集任何个人信息，因此也不涉及儿童个人信息的收集。</p>
+
+<h2>6. 第三方组件</h2>
+<p>应用使用开源组件 NAudio（MIT 许可证）读取音频设备信息。该组件不联网、不收集数据。</p>
+
+<h2>7. 政策更新</h2>
+<p>如果本政策有实质变化，会更新本页顶部的日期，并在应用的发行说明中注明。</p>
+
+<h2>8. 联系方式</h2>
+<p>与本政策相关的问题，请通过商店页面上的开发者联系方式，或在项目仓库提交 issue。</p>
+
+<hr>
+
+<div class="en">
+<h1>Pulse · Privacy Policy</h1>
+<div class="sub">Last updated: December 12, 2026 · Applies to version 1.10 and later</div>
+
+<div class="note">
+  <strong>In one sentence: Pulse runs entirely on your device. It does not connect to the internet,
+  collect, or upload any data.</strong> It only reads a device's name, battery level and capacity
+  when something is plugged in, then shows a brief notification.
+</div>
+
+<h2>1. We collect nothing</h2>
+<p>Pulse has no accounts, no servers, no telemetry, no crash reporting and no advertising SDKs.
+The app sends no data to the developer or to any third party. It does not request network access;
+the Microsoft Store version makes no network requests at all.</p>
+
+<h2>2. What the app reads locally</h2>
+<p>To show notifications, Pulse reads the following <strong>in memory only</strong>. It is displayed
+in the notification and is never stored or transmitted:</p>
+<ul>
+  <li>Audio device name, connection state, form factor, Bluetooth battery level</li>
+  <li>Gamepad slot, model, battery level</li>
+  <li>Removable storage volume label, total and free capacity</li>
+  <li>Android device model over USB debugging (only if you enable that feature, read via the local adb)</li>
+  <li>Monitor count and resolution (to place the notification on the correct screen)</li>
+  <li>Whether an app is running fullscreen (for the "stay silent in fullscreen" option)</li>
+</ul>
+
+<h2>3. What the app stores locally</h2>
+<p>These files stay on your computer. Location depends on how Pulse was installed: the packaged
+(Store) version keeps them inside the package data folder (<code>LocalState</code>), which is removed
+when you uninstall; the portable version uses <code>%APPDATA%\Pulse</code>, which can be relocated
+with the <code>PULSE_DATA_DIR</code> environment variable.</p>
+<ul>
+  <li><code>config.json</code> — your settings</li>
+  <li><code>logs\</code> — local diagnostic logs, kept for 7 days</li>
+  <li><code>audio-prefs.json</code> — audio devices you manually corrected</li>
+  <li><code>crash-state.json</code> — consecutive crash counter</li>
+  <li><code>instance.json</code> — current process path and version (portable self-update only)</li>
+  <li><code>system-hints.json</code> — portable version only, and only if you enable
+      "take over system insertion sounds"; it stores the original values so they can be restored</li>
+</ul>
+<p>None of these leave your device. Logs may contain device names; they are shared with the developer
+only if you choose to attach them when asking for help.</p>
+
+<h2>4. System settings</h2>
+<ul>
+  <li><strong>Start with Windows</strong> — the portable version writes a per-user startup entry;
+      the Store version uses the Windows StartupTask API. Both can be turned off in the app.</li>
+  <li><strong>Take over system insertion sounds</strong> — portable version only. It temporarily changes
+      the current user's sound scheme and restores the original values when disabled or uninstalled.
+      The Store version does not offer this feature.</li>
+</ul>
+
+<h2>5. Children's privacy</h2>
+<p>Pulse collects no personal information, so no children's personal information is collected either.</p>
+
+<h2>6. Third-party components</h2>
+<p>The app uses the open-source NAudio library (MIT license) to read audio device information.
+It does not connect to the network or collect data.</p>
+
+<h2>7. Changes</h2>
+<p>If this policy changes materially, the date at the top of this page will be updated and the change
+noted in the app's release notes.</p>
+
+<h2>8. Contact</h2>
+<p>For questions about this policy, use the developer contact shown on the Store listing,
+or open an issue in the project repository.</p>
+</div>
+
+</body>
+</html>
